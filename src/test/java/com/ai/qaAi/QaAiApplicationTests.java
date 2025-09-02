@@ -1,4 +1,4 @@
-package com.example.qaAi;
+package com.ai.qaAi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
