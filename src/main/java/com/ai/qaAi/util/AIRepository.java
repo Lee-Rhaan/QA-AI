@@ -27,7 +27,7 @@ public class AIRepository {
 
     public void openConnection() {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver").getDeclaredConstructor().newInstance();
+            Class.forName("org.postgresql.Driver").getDeclaredConstructor().newInstance();
             connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PWD);
 
             if (connection == null) {
@@ -81,7 +81,7 @@ public class AIRepository {
             return "Cannot retrieve DB Value with an empty or null key";
         }
         String value = null;
-        String query = "select config_value from gemini_config where config_key=?";
+        String query = "SELECT config_value FROM gemini_config WHERE config_key = ?";
         try (PreparedStatement stmt = connection.prepareStatement(query)) {
             stmt.setString(1, key);
             ResultSet rs = stmt.executeQuery();

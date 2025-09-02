@@ -6,7 +6,7 @@ package com.ai.qaAi.util;
 public class ApplicationConstants {
 
     //Database Configuration Constants
-    public static final String DB_URL = "jdbc:mysql://localhost:3306/gemini_ai?autoReconnect=true";
+    public static final String DB_URL = "jdbc:postgresql://localhost:5432/gemini_ai";
     public static final String DB_USER = "";
     public static final String DB_PWD = "";
 
