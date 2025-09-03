@@ -7,8 +7,8 @@ public class ApplicationConstants {
 
     //Database Configuration Constants
     public static final String DB_URL = "jdbc:postgresql://localhost:5432/gemini_ai";
-    public static final String DB_USER = "";
-    public static final String DB_PWD = "";
+    public static final String DB_USER = "postgres";
+    public static final String DB_PWD = "12345";
 
     //Gemini AI Profile Information
     public final static String API_KEY = "API_KEY";

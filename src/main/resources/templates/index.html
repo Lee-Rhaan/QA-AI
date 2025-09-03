@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Q&A</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        textarea {
+            overflow: hidden; /* hide scrollbars, JS will expand */
+            resize: none;     /* disable manual resize */
+        }
+        .response-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: .5rem;
+            padding: 1rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-y: auto;
+            transition: max-height 0.3s ease;
+            max-height: 500px; /* cap height */
+        }
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <h2 class="mb-4 text-center">AI Question & Answer</h2>
+
+    <!-- Question Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form th:action="@{/ask}" method="post">
+                <div class="mb-3">
+                    <label for="questionBox" class="form-label fw-bold">Your Question</label>
+                    <textarea id="questionBox"
+                              class="form-control"
+                              name="question"
+                              rows="1"
+                              placeholder="Ask your question..."
+                              required
+                              th:text="${question}"></textarea>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Ask AI</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Response Card -->
+    <div th:if="${response != null}" class="card shadow-sm fade-in">
+        <div class="card-body">
+            <h5 class="card-title">Answer</h5>
+            <div id="answerBox" class="response-box">
+                <p th:text="${response.answer}"></p>
+            </div>
+
+            <div th:if="${response.sources != null and !response.sources.isEmpty()}" class="mt-3">
+                <h6>Sources:</h6>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" th:each="src : ${response.sources}">
+                        <a th:href="${src}" th:text="${src}" target="_blank"></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-expand textarea
+    const textarea = document.getElementById("questionBox");
+    function autoExpand(el) {
+        el.style.height = "auto";         // reset height
+        el.style.height = el.scrollHeight + "px"; // set to content height
+    }
+    if (textarea) {
+        textarea.addEventListener("input", () => autoExpand(textarea));
+        window.addEventListener("load", () => autoExpand(textarea));
+    }
+
+    // Auto-adjust response box height (expand naturally up to max-height)
+    const answerBox = document.getElementById("answerBox");
+    if (answerBox) {
+        function adjustAnswerBox() {
+            answerBox.style.maxHeight = "none"; // remove cap temporarily
+            const scrollHeight = answerBox.scrollHeight;
+            answerBox.style.maxHeight = scrollHeight > 500 ? "500px" : scrollHeight + "px";
+        }
+        window.addEventListener("load", adjustAnswerBox);
+    }
+</script>
+
+</body>
+</html>

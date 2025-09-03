@@ -1,7 +1,9 @@
 package com.ai.qaAi.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true) // 👈 add this
 public class AIResponse {
 
     public static class CitationSource {
